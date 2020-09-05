@@ -1,0 +1,183 @@
+# Introduction
+
+This page details how to make Vimspector work for languages not officially
+mentioned in the README.
+
+How to use these files:
+
+1. If there is a [gadget installer file](#gadget-installer-files), save it to
+  `<vimspector base dir>/gadgets/custom/cust_<Language>.json`. Then run
+  `./install_gadget.py --upgrade`
+2. Merge or copy the `vimspector.json` snippet to your local `.vimspector.json`
+   or custom configurations directory and modify as appropriate.
+
+<!--ts-->
+   * [Introduction](#introduction)
+   * [Ruby](#ruby)
+      * [Gadget installer file](#gadget-installer-file)
+      * [Vimspector config](#vimspector-config)
+   * [Using an arbitraty server](#using-an-arbitraty-server)
+   * [Gadget Installer Files](#gadget-installer-files)
+      * [Executable files](#executable-files)
+      * [The 'all' and OS-specific blocks](#the-all-and-os-specific-blocks)
+
+<!-- Added by: ben, at: Sat  5 Sep 2020 13:49:14 BST -->
+
+<!--te-->
+
+# Ruby
+
+## Gadget installer file
+
+`cust_vscode-ruby.json`
+
+```json
+{
+  "cust_vscode-ruby":  {
+    "download": {
+      "url": "https://github.com/rubyide/vscode-ruby/releases/download/v${version}/${file_name}"
+    },
+    "all": {
+      "version": "0.25.0",
+      "file_name": "ruby-0.25.0.vsix",
+      "checksum": "fc67efbdc7261e7e1ae53707ead9bda10ec19c498369ff8a3ccd2e7fb8125a68",
+      "adapters": {
+        "cust_vscode-ruby": {
+          "command": [
+            "node",
+            "${gadgetDir}/cust_vscode-ruby/dist/debugger/main.js"
+          ],
+          "name": "vscode-ruby-debug",
+          "configuration": {
+            "cwd": "${workspaceRoot}",
+            "showDebugOutput": false,
+            "trace": false
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## Vimspector config
+
+```json
+{
+  "configurations": {
+    "launch current file": {
+      "adapter": "cust_vscode-ruby",
+      "configuration": {
+        "request": "launch",
+        "prgram": "${file}",
+        "args": [ "*${args}" ]
+      }
+    }
+  }
+}
+```
+
+Details and Dependencies: https://github.com/rubyide/vscode-ruby/blob/master/docs/debugger.md
+
+# Using an arbitraty server
+
+In general, the approach is:
+
+1. **Install the VSCode extension**. You can either use VSCode to install it, or
+   you can extract the file manually (it's usually a zip file). Vimspector also
+   supports an experrimental configuration which will use Vimspector's own
+   installer (see later)
+2. **Work out how to launch it**. Find out how the VSCode extension launches the
+   debug adapter. This is usually a matter of opening the `package.json` for the
+   extension and finding the `contributes` entry for `debuggers`. Most of the
+   time, it's just a simple command like `node some/path/main.js`).
+3. **Set up the `adapter` block** in your `.vimspector.json`. This can be as
+   simple as just a command, but see the [full adapter
+   specification][ref-adapter] for details.
+
+```json
+{
+  "adapters": {
+    "<your-adapter-name>": {
+      "command": "<command to launch adapter>"
+    }
+  }
+}
+```
+
+4. **Find out what launch arguments are needed**. This is often documented by
+   the server author, but will usually be targetted at VScode users and may be
+   incomplete. Most of the time, howver, laucnh arguemnts are documented and
+   generally work the same in Vimspector as any other DAP client (e.g. VSCode).
+
+You can save the gadget config (`adapter` block) to `<vimspector base
+dir>/gadgets/.gadgets.d/<name>.json` or just put it in your local
+`.vimspector.json`. In general, I recommend the former.
+
+# Gadget Installer Files
+
+** NOTE: This is an experrimental feature and may change at any time, or be
+completely withdrawn **
+
+Vimspector's installer has support for downloading and unpacking arbitraty
+gadgets using the same mechanisms that the 'officially' supported gadgets use.
+It is however somewhat limited and only works for some types of gadget.
+
+The way this is done is by dropping a JSON file in `gadgets/custom/` which
+contains a specification for the gadget to install. This tells Vimspector what
+to download and how to set up the gadget config.
+
+Currently this is only supported with `install_gadget.py` (not with
+`:VimspectorInstall` or `:VimspectorUpdate`).
+
+Each gadget installer file must contain a single object with keys as the names
+of gadgets (and conventionally start with `cust_` to differentiate from those
+officially supported), and whose values as an object describing the gadget as
+follows:
+
+* **download** (object): Describes what to download
+** **download.url**: (string) URL to download
+** **download.target** (string, optional): File name to save the result to
+** **download.format** (string, optional, default: `zip`): one of `zip`, `zip.gz`, `tar`
+* **repo** (object): If supplied, clone this repo (rather than downloading a zip)
+** **repo.url** (string): Url to clone
+** **repo.ref** (string): Ref (branch/tag) to check out (e.g. `master` or `vX.Y.Z`)
+* **make_executable** (list of string): List of relative paths within the bundle
+  to make executable after download/install. See next section.
+* **all** (object): parmeters for the gadget on all platforms. These items are
+  available as `${item}` (e.g. `${version}`) within the `download` and `repo`
+  string keys.
+** **all.version** (string): The version. Available as `${version}`.
+** **all.file_name** (string): The resulting downloaded file name. `${file_name}`
+** **all.checksum** (string): The expected SHA256 checksum of downloaded file.
+** **all.<anything>** (string): Any additional parameters
+** **all.adapters** (object): Adapters to create. Same format as `adapter` block in `.vimspector.json`
+** **<os>** (object): `<os>` can be `windows`, `linux` or `macos` and the object
+   has the same definiton as `all`. Any values supplied in this block override
+   those in `all` for the specified OS.
+
+This format is a JSON-equivalent of the format used in
+`python3/vimspector/gadgets.py`.
+
+## Executable files
+
+For some reason that can only be explained by history, the `vsix` format used
+for VScode does _not_ include 'execute' file permissions. Therefore, when
+unzipping such extensions, you need to manually set the execute flag on all the
+files in the bundle that should be executable.
+
+Therefore when creating a gadget installer file, you need to work out which
+files should be made executable. Usually this is just the debug adapter iself if
+anything. 
+
+The process for working this out is to test it and see what doesn't work, or
+read the VScode extension's code. Sad, but that's the way it is.
+
+## The 'all' and OS-specific blocks
+
+Things that are defined in these blocks are used to determine if an upgrade is
+required. So include the version and anything that changes on upgrade.
+
+These values are also made available in the 'download' and 'repo' blocks to save
+typing. However, they are not availble to each other, so you can't include
+`${version}` in `"file_name"`, unfortunately.
