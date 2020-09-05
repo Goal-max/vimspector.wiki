@@ -70,7 +70,7 @@ How to use these files:
       "adapter": "cust_vscode-ruby",
       "configuration": {
         "request": "launch",
-        "prgram": "${file}",
+        "program": "${file}",
         "args": [ "*${args}" ]
       }
     }
