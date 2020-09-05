@@ -136,23 +136,23 @@ officially supported), and whose values as an object describing the gadget as
 follows:
 
 * **download** (object): Describes what to download
-** **download.url**: (string) URL to download
-** **download.target** (string, optional): File name to save the result to
-** **download.format** (string, optional, default: `zip`): one of `zip`, `zip.gz`, `tar`
+    * **download.url**: (string) URL to download
+    * **download.target** (string, optional): File name to save the result to
+    * **download.format** (string, optional, default: `zip`): one of `zip`, `zip.gz`, `tar`
 * **repo** (object): If supplied, clone this repo (rather than downloading a zip)
-** **repo.url** (string): Url to clone
-** **repo.ref** (string): Ref (branch/tag) to check out (e.g. `master` or `vX.Y.Z`)
+    * **repo.url** (string): Url to clone
+    * **repo.ref** (string): Ref (branch/tag) to check out (e.g. `master` or `vX.Y.Z`)
 * **make_executable** (list of string): List of relative paths within the bundle
   to make executable after download/install. See next section.
 * **all** (object): parmeters for the gadget on all platforms. These items are
   available as `${item}` (e.g. `${version}`) within the `download` and `repo`
   string keys.
-** **all.version** (string): The version. Available as `${version}`.
-** **all.file_name** (string): The resulting downloaded file name. `${file_name}`
-** **all.checksum** (string): The expected SHA256 checksum of downloaded file.
-** **all.<anything>** (string): Any additional parameters
-** **all.adapters** (object): Adapters to create. Same format as `adapter` block in `.vimspector.json`
-** **<os>** (object): `<os>` can be `windows`, `linux` or `macos` and the object
+    * **all.version** (string): The version. Available as `${version}`.
+    * **all.file_name** (string): The resulting downloaded file name. `${file_name}`
+    * **all.checksum** (string): The expected SHA256 checksum of downloaded file.
+    * **all.'anything'** (string): Any additional parameters
+    * **all.adapters** (object): Adapters to create. Same format as `adapter` block in `.vimspector.json`
+* **<os>** (object): `<os>` can be `windows`, `linux` or `macos` and the object
    has the same definiton as `all`. Any values supplied in this block override
    those in `all` for the specified OS.
 
