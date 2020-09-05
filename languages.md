@@ -9,7 +9,7 @@ How to use these files:
   `<vimspector base dir>/gadgets/custom/cust_<Language>.json`. Then run
   `./install_gadget.py --upgrade`
 2. Merge or copy the `vimspector.json` snippet to your local `.vimspector.json`
-   or custom configurations directory and modify as appropriate.
+   or [custom configurations directory](https://puremourning.github.io/vimspector/configuration.html#debug-configurations) and modify as appropriate.
 
 <!--ts-->
    * [Introduction](#introduction)
