@@ -16,6 +16,7 @@ How to use these files:
    * [Ruby](#ruby)
       * [Gadget installer file](#gadget-installer-file)
       * [Vimspector config](#vimspector-config)
+   * [Help wanted](#help-wanted)
    * [Using an arbitraty server](#using-an-arbitraty-server)
    * [Gadget Installer Files](#gadget-installer-files)
       * [Executable files](#executable-files)
@@ -78,6 +79,12 @@ How to use these files:
 ```
 
 Details and Dependencies: https://github.com/rubyide/vscode-ruby/blob/master/docs/debugger.md
+
+# Help wanted
+
+Help improve Vimspector by writing gadget installer files and configuration snippets for these servers:
+
+https://github.com/puremourning/vimspector/issues?q=is%3Aissue+is%3Aopen+label%3A%22Server+support%22
 
 # Using an arbitraty server
 
