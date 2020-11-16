@@ -17,7 +17,7 @@ How to use these files:
       * [Gadget installer file](#gadget-installer-file)
       * [Vimspector config](#vimspector-config)
    * [Help wanted](#help-wanted)
-   * [Using an arbitraty server](#using-an-arbitraty-server)
+   * [Using an arbitrary server](#using-an-arbitrary-server)
    * [Gadget Installer Files](#gadget-installer-files)
       * [Executable files](#executable-files)
       * [The 'all' and OS-specific blocks](#the-all-and-os-specific-blocks)
