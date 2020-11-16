@@ -86,7 +86,7 @@ Help improve Vimspector by writing gadget installer files and configuration snip
 
 https://github.com/puremourning/vimspector/issues?q=is%3Aissue+is%3Aopen+label%3A%22Server+support%22
 
-# Using an arbitraty server
+# Using an arbitrary server
 
 In general, the approach is:
 
