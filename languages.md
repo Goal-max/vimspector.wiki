@@ -114,7 +114,7 @@ In general, the approach is:
 
 4. **Find out what launch arguments are needed**. This is often documented by
    the server author, but will usually be targetted at VScode users and may be
-   incomplete. Most of the time, howver, laucnh arguemnts are documented and
+   incomplete. Most of the time, however, launch arguments are documented and
    generally work the same in Vimspector as any other DAP client (e.g. VSCode).
 
 You can save the gadget config (`adapter` block) to `<vimspector base
@@ -123,10 +123,10 @@ dir>/gadgets/.gadgets.d/<name>.json` or just put it in your local
 
 # Gadget Installer Files
 
-** NOTE: This is an experrimental feature and may change at any time, or be
+** NOTE: This is an experimental feature and may change at any time, or be
 completely withdrawn **
 
-Vimspector's installer has support for downloading and unpacking arbitraty
+Vimspector's installer has support for downloading and unpacking arbitrary
 gadgets using the same mechanisms that the 'officially' supported gadgets use.
 It is however somewhat limited and only works for some types of gadget.
 
@@ -151,7 +151,7 @@ follows:
     * **repo.ref** (string): Ref (branch/tag) to check out (e.g. `master` or `vX.Y.Z`)
 * **make_executable** (list of string): List of relative paths within the bundle
   to make executable after download/install. See next section.
-* **all** (object): parmeters for the gadget on all platforms. These items are
+* **all** (object): parameters for the gadget on all platforms. These items are
   available as `${item}` (e.g. `${version}`) within the `download` and `repo`
   string keys.
     * **all.version** (string): The version. Available as `${version}`.
@@ -160,7 +160,7 @@ follows:
     * **all.'anything'** (string): Any additional parameters
     * **all.adapters** (object): Adapters to create. Same format as `adapter` block in `.vimspector.json`
 * **<os>** (object): `<os>` can be `windows`, `linux` or `macos` and the object
-   has the same definiton as `all`. Any values supplied in this block override
+   has the same definition as `all`. Any values supplied in this block override
    those in `all` for the specified OS.
 
 This format is a JSON-equivalent of the format used in
@@ -174,7 +174,7 @@ unzipping such extensions, you need to manually set the execute flag on all the
 files in the bundle that should be executable.
 
 Therefore when creating a gadget installer file, you need to work out which
-files should be made executable. Usually this is just the debug adapter iself if
+files should be made executable. Usually this is just the debug adapter itself if
 anything. 
 
 The process for working this out is to test it and see what doesn't work, or
@@ -186,5 +186,5 @@ Things that are defined in these blocks are used to determine if an upgrade is
 required. So include the version and anything that changes on upgrade.
 
 These values are also made available in the 'download' and 'repo' blocks to save
-typing. However, they are not availble to each other, so you can't include
+typing. However, they are not available to each other, so you can't include
 `${version}` in `"file_name"`, unfortunately.
