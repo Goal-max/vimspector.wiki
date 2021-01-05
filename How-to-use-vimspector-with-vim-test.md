@@ -35,15 +35,15 @@ Your debug adapter:
   }
 }
 ```
-Then you can add a test strategy
+Then you can add a test strategy in your vim configuration:
 
 ```
- function! JestStrategy(cmd)
-    let testName = matchlist(a:cmd, '\v -t ''(.*)''')[1]
-    call vimspector#LaunchWithSettings( #{ configuration: 'jest', TestName: testName } )
-  endfunction
+function! JestStrategy(cmd)
+  let testName = matchlist(a:cmd, '\v -t ''(.*)''')[1]
+  call vimspector#LaunchWithSettings( #{ configuration: 'jest', TestName: testName } )
+endfunction
 
-  let g:test#custom_strategies = {'jest': function('JestStrategy')}
+let g:test#custom_strategies = {'jest': function('JestStrategy')}
 
 ```
 
