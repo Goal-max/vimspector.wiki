@@ -2,7 +2,7 @@ You can use the plugin `vim-test` to start your `vimspector` session.
 
 ## Example using Node.js with Jest
 
-Your debug adapter (using `${TestName}` as an input variable):
+Your debug adapter (using `${TestName}` as an input variable) and a globally installed `jest` module:
 ```json
   "configurations: {
     "jest": {
