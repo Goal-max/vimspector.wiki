@@ -90,6 +90,8 @@ Details and Dependencies: https://github.com/rubyide/vscode-ruby/blob/master/doc
 <a name="puppet-gadget-installer-file"></a>
 ## Gadget installer file
 
+`cust_puppet-debugserver.json`
+
 ```json
 {
   "puppet-debugserver":  {
