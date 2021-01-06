@@ -14,8 +14,11 @@ How to use these files:
 <!--ts-->
    * [Introduction](#introduction)
    * [Ruby](#ruby)
-      * [Gadget installer file](#gadget-installer-file)
-      * [Vimspector config](#vimspector-config)
+      * [Gadget installer file](#ruby-gadget-installer-file)
+      * [Vimspector config](#ruby-vimspector-config)
+   * [Puppet](#puppet)
+      * [Gadget installer file](#puppet-gadget-installer-file)
+      * [Vimspector config](#puppet-vimspector-config)
    * [Help wanted](#help-wanted)
    * [Using an arbitrary server](#using-an-arbitrary-server)
    * [Gadget Installer Files](#gadget-installer-files)
@@ -28,6 +31,7 @@ How to use these files:
 
 # Ruby
 
+<a name="ruby-gadget-installer-file"></a>
 ## Gadget installer file
 
 `cust_vscode-ruby.json`
@@ -61,6 +65,7 @@ How to use these files:
 }
 ```
 
+<a name="ruby-vimspector-config"></a>
 ## Vimspector config
 
 ```json
@@ -79,6 +84,71 @@ How to use these files:
 ```
 
 Details and Dependencies: https://github.com/rubyide/vscode-ruby/blob/master/docs/debugger.md
+
+# Puppet
+
+<a name="puppet-gadget-installer-file"></a>
+## Gadget installer file
+
+```json
+{
+  "puppet-debugserver":  {
+    "download": {
+      "url": "https://github.com/puppetlabs/puppet-editor-services/releases/download/${version}/${file_name}"
+    },
+    "all": {
+      "version": "1.0.1",
+      "file_name": "puppet_editor_services_1.0.1.zip",
+      "checksum": "15b33bf63062f226466191d4417368a411f6a14f53c67d4898ca488a8b22454b",
+      "adapters": {
+        "cust_puppet-debugserver": {
+          "command": [
+            "ruby",
+            "${gadgetDir}/cust_puppet-debugserver/puppet-debugserver",
+            "--port",
+            "${unusedLocalPort}"
+          ],
+          "configuration": {
+            "cwd": "${workspaceRoot}"
+          },
+          "name": "puppet-debugserver",
+          "port": "${unusedLocalPort}"
+        }
+      }
+    }
+  }
+}
+```
+
+<a name="puppet-vimspector-config"></a>
+## Vimspector config
+
+```json
+{
+  "configurations": {
+    "launch current file": {
+      "adapter": "cust_puppet-debugserver",
+      "configuration": {
+        "request": "launch",
+        "manifest": "${file}",
+        "noop": true,
+        "args": [ 
+          "--modulepath",
+          "/path/to/your/modules"
+        ]
+      }
+    }
+  }
+}
+```
+
+Some considerations:
+
+ * about the configurations:
+   * the `manifest` configuration parameter is required, otherwise `puppet apply` errors out and the `puppet-debugserver` adapter crashes
+   * `noop` is convenient in order to avoid applying manifests for real on your machine
+   * `args` are additional arguments given to `puppet apply`, so of course `--modulepath` is optional, but it's handy when debugging anything with dependencies.
+ * The debugger doesn't seem to have a configuration to stop on entry. You need to set at least one breakpoint somewhere to make it stop.
 
 # Help wanted
 
