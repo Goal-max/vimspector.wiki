@@ -19,6 +19,9 @@ How to use these files:
    * [Puppet](#puppet)
       * [Gadget installer file](#puppet-gadget-installer-file)
       * [Vimspector config](#puppet-vimspector-config)
+   * [Kotlin](#kotlin)
+      * [Gadget installer file](#kotlin-gadget-installer-file)
+      * [Vimspector config](#kotlin-vimspector-config)
    * [Help wanted](#help-wanted)
    * [Using an arbitrary server](#using-an-arbitrary-server)
    * [Gadget Installer Files](#gadget-installer-files)
@@ -84,6 +87,7 @@ How to use these files:
 ```
 
 Details and Dependencies: https://github.com/rubyide/vscode-ruby/blob/master/docs/debugger.md
+
 
 # Puppet
 
@@ -151,6 +155,73 @@ Some considerations:
    * `noop` is convenient in order to avoid applying manifests for real on your machine
    * `args` are additional arguments given to `puppet apply`, so of course `--modulepath` is optional, but it's handy when debugging anything with dependencies.
  * The debugger doesn't seem to have a configuration to stop on entry. You need to set at least one breakpoint somewhere to make it stop.
+
+
+# Kotlin
+
+<a name="kotlin-gadget-installer-file"></a>
+## Gadget Installer
+
+cust_kotlin-debug-adapter.json
+```json
+{
+  "cust_kotlin-debug-adapter": {
+    "download": {
+      "url": "https://github.com/fwcd/kotlin-debug-adapter/releases/download/${version}/{file_name}"
+    },
+    "all": {
+      "version": "0.4.2",
+      "file_name": "adapter.zip",
+      "checksum": "434abbcc5600fa6d2424930a7c81e4c30ae5fbf05cce1cbb0af96b58db540294",
+      "make_executable": [
+        "bin/kotlin-debug-adapter"
+      ],
+      "extension_path": "adapter",
+      "adapters": {
+        "cust_kotlin-debug-adapter": {
+          "command": [
+            "${gadgetDir}/cust_kotlin-debug-adapter/bin/kotlin-debug-adapter"
+          ],
+          "name": "kotlin-debug-adapter",
+          "configuration": {
+            "projectRoot": "${workspaceRoot}"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+<a name="kotlin-vimspector-config"></a>
+## Vimspector Config
+
+.vimspector.json
+```json
+{
+  "configurations": {
+    "kotlin-debug-adapter launch": {
+      "adapter": "cust_kotlin-debug-adapter",
+      "configuration": {
+        "request": "launch",
+        "projectRoot": "${workspaceFolder}",
+        "mainClass": "vimspector/test/ApplicationKt"
+      }
+    },
+    "kotlin-debug-adapter attach": {
+      "adapter": "cust_kotlin-debug-adapter",
+      "configuration": {
+        "request": "attach",
+        "projectRoot": "${workspaceFolder}",
+        "hostName": "${hostName}",
+        "port": "${port}"
+      }
+    }
+  }
+}
+```
+
+Details and Dependencies: https://github.com/fwcd/kotlin-debug-adapter
 
 # Help wanted
 
@@ -229,6 +300,7 @@ follows:
     * **all.version** (string): The version. Available as `${version}`.
     * **all.file_name** (string): The resulting downloaded file name. `${file_name}`
     * **all.checksum** (string): The expected SHA256 checksum of downloaded file.
+    * **all.extension_path** (string, optional, default: `extension`): The base path of the downloaded extension. The purpose of this property is to support generic debug adapters, vs code extensions should work with the default value. 
     * **all.'anything'** (string): Any additional parameters
     * **all.adapters** (object): Adapters to create. Same format as `adapter` block in `.vimspector.json`
 * **<os>** (object): `<os>` can be `windows`, `linux` or `macos` and the object
