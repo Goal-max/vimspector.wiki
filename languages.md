@@ -106,6 +106,7 @@ Details and Dependencies: https://github.com/rubyide/vscode-ruby/blob/master/doc
       "version": "1.0.1",
       "file_name": "puppet_editor_services_1.0.1.zip",
       "checksum": "15b33bf63062f226466191d4417368a411f6a14f53c67d4898ca488a8b22454b",
+      "extension_path": "",
       "adapters": {
         "cust_puppet-debugserver": {
           "command": [
