@@ -98,7 +98,7 @@ Details and Dependencies: https://github.com/rubyide/vscode-ruby/blob/master/doc
 
 ```json
 {
-  "puppet-debugserver":  {
+  "cust_puppet-debugserver":  {
     "download": {
       "url": "https://github.com/puppetlabs/puppet-editor-services/releases/download/${version}/${file_name}"
     },
