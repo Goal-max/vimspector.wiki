@@ -168,7 +168,7 @@ cust_kotlin-debug-adapter.json
 {
   "cust_kotlin-debug-adapter": {
     "download": {
-      "url": "https://github.com/fwcd/kotlin-debug-adapter/releases/download/${version}/{file_name}"
+      "url": "https://github.com/fwcd/kotlin-debug-adapter/releases/download/${version}/${file_name}"
     },
     "all": {
       "version": "0.4.2",
