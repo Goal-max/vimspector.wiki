@@ -22,6 +22,9 @@ How to use these files:
    * [Kotlin](#kotlin)
       * [Gadget installer file](#kotlin-gadget-installer-file)
       * [Vimspector config](#kotlin-vimspector-config)
+   * [Dart & Flutter](#dart--flutter)
+      * [Gadget installer file](#dart-flutter-gadget-installer-file)
+      * [Vimspector config](#dart-flutter-vimspector-config)
    * [Help wanted](#help-wanted)
    * [Using an arbitrary server](#using-an-arbitrary-server)
    * [Gadget Installer Files](#gadget-installer-files)
@@ -222,7 +225,51 @@ cust_kotlin-debug-adapter.json
 }
 ```
 
+
 Details and Dependencies: https://github.com/fwcd/kotlin-debug-adapter
+
+# Dart & Flutter
+Clone the [Dart-Code](https://github.com/Dart-Code/Dart-Code) repo onto your system.
+
+<a name="dart-flutter-gadget-installer-file"></a>
+## Gadget Installer
+Use `"type": "flutter"` to debug Flutter apps.
+
+cust_dart_flutter-debug-adapter.json
+```json
+"cust_dart-debug-adapter": {
+  "command": [
+    "node",
+    "${root}/out/dist/debug.js",
+    "dart"
+  ],
+  "type": "dart",
+  "variables": {
+    "root": "/path/to/Dart-Code"
+  }
+}
+```
+
+<a name="dart-flutter-vimspector-config"></a>
+## .vimspector.json (Place in your project root)
+
+```json
+{
+ "configurations": {
+   "launch": {
+     "adapter": "cust_dart-debug-adapter",
+     "configuration": {
+       "request": "launch",
+       "type": "flutter",
+       "flutterSdkPath": "/path/to/flutter",
+       "dartSdkPath": "/path/to/flutter/bin/cache/dart-sdk/bin",
+       "program": "/path/to/main.dart",
+       "cwd": "/path/to/project/root"
+     }
+   }
+ }
+}
+```
 
 # Help wanted
 
