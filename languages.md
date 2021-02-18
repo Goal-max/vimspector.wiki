@@ -261,10 +261,10 @@ cust_dart_flutter-debug-adapter.json
      "configuration": {
        "request": "launch",
        "type": "flutter",
-       "flutterSdkPath": "/path/to/flutter",
-       "dartSdkPath": "/path/to/flutter/bin/cache/dart-sdk/bin",
-       "program": "/path/to/main.dart",
-       "cwd": "/path/to/project/root"
+       "flutterSdkPath": "/path/to/flutter", // Change this
+       "dartSdkPath": "/path/to/flutter/bin/cache/dart-sdk/bin", // Change this
+       "program": "${workspaceRoot}/main.dart", // Change this
+       "cwd": "${workspaceRoot}" // Change this (optionally)
      }
    }
  }
