@@ -4,34 +4,35 @@ You can use the plugin `vim-test` to start your `vimspector` session.
 
 Your debug adapter (using `${TestName}` as an input variable and a globally-installed `jest` module):
 ```json
-  "configurations: {
+{
+  "configurations": {
     "jest": {
-        "adapter": "vscode-node",
-        "breakpoints": {
-          "exception": {
-            "all": "N",
-            "uncaught": "N"
-          }
-        },
-        "configuration": {
-          "request": "launch",
-          "name": "Debug Jest Test",
-          "type": "node",
-          "runtimeArgs": [
-             "--inspect-brk",
-            "/usr/local/bin/jest",
-             "--no-coverage",
-             "-t",
-             "'${TestName}'",
-             "--",
-             "${file}"
-          ],
-          "console": "integratedTerminal",
-          "skipFiles": ["<node_internals>/**/*.js"],
-          "internalConsoleOptions": "neverOpen",
-          "port": 9229
+      "adapter": "vscode-node",
+      "breakpoints": {
+        "exception": {
+          "all": "N",
+          "uncaught": "N"
         }
+      },
+      "configuration": {
+        "request": "launch",
+        "name": "Debug Jest Test",
+        "type": "node",
+        "runtimeArgs": [
+          "--inspect-brk",
+          "/usr/local/bin/jest",
+          "--no-coverage",
+          "-t",
+          "'${TestName}'",
+          "--",
+          "${file}"
+        ],
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**/*.js"],
+        "internalConsoleOptions": "neverOpen",
+        "port": 9229
       }
+    }
   }
 }
 ```
