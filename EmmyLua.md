@@ -101,8 +101,7 @@ stackTraceRequest(response, args) {
 
 ...
 }
-...
-}
+
 
 
 in your project  
