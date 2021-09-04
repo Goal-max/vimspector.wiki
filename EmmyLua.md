@@ -90,7 +90,6 @@ stackTraceRequest(response, args) {
 ...
           //yield this.findFile(stack.file);   disable this ，impl function findFile
           file = "";
-
           for (let j = 0; j < this.codePaths.length; j++) {
               file = this.findFile(this.codePaths[i],stack.file);
                if (file != null) {
@@ -101,7 +100,7 @@ stackTraceRequest(response, args) {
 
 ...
 }
-
+```
 
 
 in your project  
