@@ -46,9 +46,10 @@ Debug by EmmyLua
   }
 }
 ```
-
 EmmyDebugSession.js
+```js
 {
+
 ...
     // implementation findFile
     findFile(startPath,filter) {
@@ -93,3 +94,4 @@ stackTraceRequest(response, args) {
 ...
 }
 ...
+}
