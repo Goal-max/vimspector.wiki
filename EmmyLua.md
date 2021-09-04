@@ -103,3 +103,16 @@ stackTraceRequest(response, args) {
 }
 ...
 }
+
+
+in your project  
+
+Main.lua
+```lua
+{
+
+package.cpath = package.cpath .. ";/home/XXX/.vscode-insiders/extensions/tangzx.emmylua-0.3.49/debugger/emmy/linux/emmy_core.so"
+local dbg = require("emmy_core")
+dbg.tcpListen("localhost", 9966)
+
+}
