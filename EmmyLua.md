@@ -30,8 +30,8 @@ Debug by EmmyLua
             "request": "launch",
             "name": "EmmyLua New Debug",
             "host": "localhost",
-            "cwd": "${workspaceFolder}/A path/Lua",
             "codePaths":[
+                        "${workspaceFolder}/A path/Lua"
 			"${workspaceFolder}/B path/Lua",
 			"${workspaceFolder}/C path/Lua"
             ],
@@ -81,7 +81,7 @@ EmmyDebugSession.js
 stackTraceRequest(response, args) {
 ...
           //yield this.findFile(stack.file);   disable this ，impl function findFile
-          file = this.findFile(this.rootpath,stack.file);
+          file = "";
           if(file == "" || file == null || file == undefined){ 
                for (let j = 0; j < this.codePaths.length; j++) {
                    file = this.findFile(this.codePaths[i],stack.file);
