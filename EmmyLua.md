@@ -30,6 +30,7 @@ Debug by EmmyLua
             "request": "launch",
             "name": "EmmyLua New Debug",
             "host": "localhost",
+            "cwd": "${workspaceFolder}",
             "codePaths":[
                         "${workspaceFolder}/A path/Lua"
 			"${workspaceFolder}/B path/Lua",
@@ -49,6 +50,13 @@ Debug by EmmyLua
 EmmyDebugSession.js
 ```js
 {
+
+launchRequest(response, args) {
+        this.ext = args.ext;
+        this.rootpath = args.cwd;
+        this.codePaths = args.codePaths; 
+...
+}
 
 ...
     // implementation findFile
