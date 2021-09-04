@@ -82,14 +82,14 @@ stackTraceRequest(response, args) {
 ...
           //yield this.findFile(stack.file);   disable this ，impl function findFile
           file = "";
-          if(file == "" || file == null || file == undefined){ 
-               for (let j = 0; j < this.codePaths.length; j++) {
-                   file = this.findFile(this.codePaths[i],stack.file);
-                    if (file != null) {
-                        break;
-                     }
-                }
-          }
+
+          for (let j = 0; j < this.codePaths.length; j++) {
+              file = this.findFile(this.codePaths[i],stack.file);
+               if (file != null) {
+                   break;
+               }
+           }
+          
 
 ...
 }
