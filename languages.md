@@ -351,7 +351,7 @@ follows:
     * **all.extension_path** (string, optional, default: `extension`): The base path of the downloaded extension. The purpose of this property is to support generic debug adapters, vs code extensions should work with the default value. 
     * **all.'anything'** (string): Any additional parameters
     * **all.adapters** (object): Adapters to create. Same format as `adapter` block in `.vimspector.json`
-* **<os>** (object): `<os>` can be `windows`, `linux` or `macos` and the object
+* **`<os>`** (object): `<os>` can be `windows`, `linux` or `macos` and the object
    has the same definition as `all`. Any values supplied in this block override
    those in `all` for the specified OS.
 
