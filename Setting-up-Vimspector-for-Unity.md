@@ -3,7 +3,7 @@
 - vscode-unity-debug, which can be [installed with vscode](https://marketplace.visualstudio.com/items?itemName=Unity.unity-debug) or built from [source](https://github.com/Unity-Technologies/vscode-unity-debug)
 
 ## Setup
-1. Add a new adapter in `.gadgets.json`, which can be found in `/path/to/vimspector>/gadgets/<os>`.
+1. Add a new adapter in `.gadgets.json`, which can be found in `/path/to/vimspector>/gadgets/<os>`
    ```json
    {
       "adapters":{
@@ -15,7 +15,7 @@
             },
             "command":[
                "mono",
-               "/path/to/unity/UnityDebug.exe"
+               "/path/to/vscode-unity-debug/UnityDebug"
             ],
             "configuration":{
                "name":"Unity Editor"
