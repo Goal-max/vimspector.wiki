@@ -13,7 +13,6 @@
                "pidSelect":"none"
             },
             "command":[
-               "mono",
                "/path/to/unity/UnityDebug.exe"
             ],
             "configuration":{
