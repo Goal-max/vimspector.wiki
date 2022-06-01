@@ -1,6 +1,6 @@
 ## Dependencies
-- [Mono](https://www.mono-project.com/) (make sure that the `mono` executable is in the system's PATH environment variable)
 - vscode-unity-debug, which can be [installed with vscode](https://marketplace.visualstudio.com/items?itemName=Unity.unity-debug) or built from [source](https://github.com/Unity-Technologies/vscode-unity-debug)
+- optionally, if debugger won't attach, [Mono](https://www.mono-project.com/) (make sure that the `mono` executable is in the system's PATH environment variable)
 
 ## Setup
 1. Add a new adapter in `.gadgets.json`, which can be found in `/path/to/vimspector>/gadgets/<os>`
@@ -14,7 +14,6 @@
                "pidSelect":"none"
             },
             "command":[
-               "mono",
                "/path/to/vscode-unity-debug/UnityDebug"
             ],
             "configuration":{
