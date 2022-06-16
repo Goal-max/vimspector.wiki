@@ -291,7 +291,7 @@ In general, the approach is:
    time, it's just a simple command like `node some/path/main.js`).
 3. **Set up the `adapter` block** in your `.vimspector.json`. This can be as
    simple as just a command, but see the [full adapter
-   specification][ref-adapter] for details.
+   specification](https://puremourning.github.io/vimspector/configuration.html#adapter-configurations) for details.
 
 ```json
 {
