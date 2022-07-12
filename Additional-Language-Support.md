@@ -271,6 +271,20 @@ cust_dart_flutter-debug-adapter.json
 }
 ```
 
+## Hot-Reload
+Place this in e.g. your `~/.vimrc` to enable hot-reloading on save.
+
+```
+function! s:DartHotReload()
+    if py3eval( 'not _vimspector_session or not _vimspector_session._connection' )
+      return
+    endif
+    py3 _vimspector_session._connection.DoRequest( None, { 'command': 'hotReload' } )
+endfunction
+
+autocmd BufWritePost *.dart call s:DartHotReload()
+```
+
 # Help wanted
 
 Help improve Vimspector by writing gadget installer files and configuration snippets for these servers:
