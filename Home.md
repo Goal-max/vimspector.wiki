@@ -7,3 +7,4 @@ hopefully should allow users to get more benefit from Vimspector without
 * [Additional Language Support](Additional-Language-Support)
 * [How to use vimspector for Java with coc](https://github.com/dansomething/coc-java-debug/blob/master/README.md)
 * [How to use vimspector with vim-test](https://github.com/puremourning/vimspector/wiki/How-to-use-vimspector-with-vim-test)
+* [Pre-launch building strategies](https://github.com/puremourning/vimspector/wiki/Pre-launch-building-strategies)
