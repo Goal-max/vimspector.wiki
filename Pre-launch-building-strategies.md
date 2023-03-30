@@ -1,6 +1,5 @@
 In many cases you will want to rebuild your project before starting a new debugging
-session. Unfortunately Vimspector is not a task manager and implementing this functionality
-is out of the scope of this project. However, there are some strategies to achieve
+session. Vimspector has no built-in pre-launch task feature. However, there are some strategies to achieve
 similar functionality.
 
 To use Vim's built-in make command (`:h make`) to rebuild and run the debugger afterwards you can
@@ -33,7 +32,7 @@ function! BuildAndDebug()
 	autocmd QuickFixCmdPost make ++once call vimspector#Launch()
 endfunction
 
-" Map this command to F12
+" Map this command to F12 (this key is already used for stepping out in HUMAN_MODE)
 nmap <F12> :Debug<CR>
 
 ```
