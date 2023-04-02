@@ -3,7 +3,7 @@ session. Vimspector has no built-in pre-launch task feature. However, there are 
 similar functionality.
 
 To use Vim's built-in make command (`:h make`) to rebuild and run the debugger afterwards you can
-create a simple mapping like
+create a simple mapping like (if you use the human mode mapping F12 is already mapped to ``<Plug>VimspectorStepOut`` though):
 
 ```Vim
 nnoremap <F12> :make | vimspector#Launch()<CR>
@@ -14,29 +14,33 @@ it is not optimal.  Here is one proposal for a more convenient solution:
 
 Install the [vim-dispatch plugin](https://github.com/tpope/vim-dispatch), which provides
 an asynchronous `:Make` alternative to `:make`. Since `:Make` is asynchronous, 
-its successful completion has to be checked differently using `autocmd QuickFixCmdPost make`.
+its successful completion has to be checked differently.
 
-Now you can create a project-specific configuraton using an `.exrc` file (see `:h exrc`)
-in you project root and add it to your Git repository.
-
-An example would be:
+Using this Vimscript snippet, you will get a very convenient debug command, that only runs when compilations was successful:
 
 ```Vim
-" Create a custom debug commmand
-command! Debug call BuildAndDebug()
-
-" Create a function that builds, closes the quickfix window and runs Vimspector
+" Creates a function to run :Make
 function! BuildAndDebug()
-	:Make
-	:cclose
-	autocmd QuickFixCmdPost make ++once call vimspector#Launch()
+  Make
 endfunction
 
-" Map this command to F12 (this key is already used for stepping out in HUMAN_MODE)
-nmap <F12> :Debug<CR>
+" This debug group sets an autocommand to run after :Make has finished
+augroup my_debug_group
+  autocmd!
+  autocmd QuickFixCmdPost make ++once call RunVimspectorIfBuilt()
+augroup END
+
+" Catch the status value of :Make to no launch when building was unsuccessful
+function! RunVimspectorIfBuilt()
+  let status = +readfile(dispatch#request().file . '.complete', 1)[0]
+  if status == 0
+	call vimspector#Launch()
+  endif
+endfunction
+
+" Finally, create a :Debug command to run all the above
+command! Debug call BuildAndDebug()
 
 ```
 
-Now you can just press F12 to rebuild and debug.
-
-
+You can now map the :Debug command to F12 for the Visual Studio mapping or whatever key you like. 
