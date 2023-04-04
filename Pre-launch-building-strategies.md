@@ -16,7 +16,7 @@ Install the [vim-dispatch plugin](https://github.com/tpope/vim-dispatch), which 
 an asynchronous `:Make` alternative to `:make`. Since `:Make` is asynchronous, 
 its successful completion has to be checked differently.
 
-Using this Vimscript snippet, you will get a very convenient debug command, that only runs when compilations was successful:
+Using this Vimscript snippet, you will get a very convenient ``:Debug`` command, that only runs when compilations was successful:
 
 ```Vim
 " Creates a function to run :Make, close the quickfix window and run a callback function                                         
