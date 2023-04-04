@@ -39,4 +39,4 @@ command! Debug call RebuildAndDebug()
 
 ```
 
-You can now map the :Debug command to F12 for the Visual Studio mapping or whatever key you like. 
+You can now map the ``:Debug`` command to ``F12`` for the Visual Studio mapping or whatever key you like. 
