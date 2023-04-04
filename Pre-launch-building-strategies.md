@@ -19,22 +19,23 @@ its successful completion has to be checked differently.
 Using this Vimscript snippet, you will get a very convenient debug command, that only runs when compilations was successful:
 
 ```Vim
-" Creates a function to run :Make and adds a callback function
-function! BuildAndDebug()
-  Make
-  autocmd QuickFixCmdPost make ++once call RunVimspectorIfBuilt()
-endfunction
-
+" Creates a function to run :Make, close the quickfix window and run a callback function                                         
+function! BuildAndDebug()                                                    
+  Make                                                                       
+  cclose                                                                     
+  autocmd QuickFixCmdPost make ++once call RunVimspectorIfBuilt()          
+endfunction                                                                  
+                                                                             
 " Catch the status value of :Make to no launch when building was unsuccessful
-function! RunVimspectorIfBuilt()
-  let status = +readfile(dispatch#request().file . '.complete', 1)[0]
-  if status == 0
-	call vimspector#Launch()
-  endif
-endfunction
-
-" Finally, create a :Debug command to run all the above
-command! Debug call BuildAndDebug()
+function! RunVimspectorIfBuilt()                                             
+  let status = +readfile(dispatch#request().file . '.complete', 1)[0]        
+  if status == 0                                                             
+    call vimspector#Launch()                                                 
+  endif                                                                      
+endfunction                                                                  
+                                                                             
+" Finally, create a :Debug command to run all the above                      
+command! Debug call BuildAndDebug()                                          
 
 ```
 
