@@ -22,13 +22,12 @@ Using this Vimscript snippet, you will get a very convenient debug command, that
 " Creates a function to run :Make
 function! BuildAndDebug()
   Make
+  " This debug group sets an autocommand to run after :Make has finished
+  augroup my_debug_group
+    autocmd!
+    autocmd QuickFixCmdPost make ++once call RunVimspectorIfBuilt()
+  augroup END
 endfunction
-
-" This debug group sets an autocommand to run after :Make has finished
-augroup my_debug_group
-  autocmd!
-  autocmd QuickFixCmdPost make ++once call RunVimspectorIfBuilt()
-augroup END
 
 " Catch the status value of :Make to no launch when building was unsuccessful
 function! RunVimspectorIfBuilt()
