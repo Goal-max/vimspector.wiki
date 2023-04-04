@@ -19,7 +19,7 @@ its successful completion has to be checked differently.
 Using this Vimscript snippet, you will get a very convenient debug command, that only runs when compilations was successful:
 
 ```Vim
-" Creates a function to run :Make
+" Creates a function to run :Make and adds a callback function
 function! BuildAndDebug()
   Make
   " This debug group sets an autocommand to run after :Make has finished
