@@ -3,7 +3,7 @@ session. Vimspector has no built-in pre-launch task feature. However, there are 
 similar functionality.
 
 To use Vim's built-in make command (`:h make`) to rebuild and run the debugger afterwards you can
-create a simple mapping like (if you use the human mode mapping F12 is already mapped to ``<Plug>VimspectorStepOut`` though):
+create a simple mapping like (if you use the human mode mapping ``F12`` is already mapped to ``<Plug>VimspectorStepOut`` though):
 
 ```Vim
 nnoremap <F12> :make | vimspector#Launch()<CR>
