@@ -25,6 +25,8 @@ How to use these files:
    * [Dart & Flutter](#dart--flutter)
       * [Gadget installer file](#dart-flutter-gadget-installer-file)
       * [Vimspector config](#dart-flutter-vimspector-config)
+   * [Probe-rs Remote Hardware Assisted Debugging](#probe-rs-remote-hardware-assisted-debugging)
+      * [Vimspector config](#probe-rs-vimspector-config)
    * [Help wanted](#help-wanted)
    * [Using an arbitrary server](#using-an-arbitrary-server)
    * [Gadget Installer Files](#gadget-installer-files)
@@ -270,7 +272,6 @@ cust_dart_flutter-debug-adapter.json
  }
 }
 ```
-
 ## Hot-Reload
 Place this in e.g. your `~/.vimrc` to enable hot-reloading on save.
 
@@ -284,6 +285,79 @@ endfunction
 
 autocmd BufWritePost *.dart call s:DartHotReload()
 ```
+
+# Probe-rs Remote Hardware Assisted Debugging
+
+[Probe-rs](https://probe.rs/) is software to make use of various hardware interfaces (e.g. USB adapters such as CMSIS-DAP, JLink, FTDI) to program and debug many [microcontrollers and microprocessors](https://probe.rs/targets/?manufacturer=SHOW_ALL_MANUFACTURERS&family=SHOW_ALL_FAMILIES).  It uses hardware features to debug "bare metal" software such as embedded control systems, RTOS, or full operating systems.  Although it's most often used to debug Rust on microcontrollers, it can also be used to debug a diverse range of languages and hardware for instance it can be used to interactively debug the [Linux kernel C code running on the Raspberry Pi 4](https://probe.rs/docs/knowledge-base/raspberry-pi/) from another machine.
+
+Follow the [install instructions on the probe-rs website](https://probe.rs/docs/getting-started/installation/).  **You must use a version newer than Release 0.21.0** (or build from git master).  Since there are a very large number of possible combinations of host OS, debug hardware and target hardware, it is strongly recommended to configure and **manually test the `probe-run` binary** with your particular hardware configuration (e.g. to program and execute code, and receive simple debug output strings etc.) before moving on to configure vimspector.
+
+<a name="probe-rs-vimspector-config"></a>
+## .vimspector.json (Place in your project root)
+
+The `"configuration"` section is passed to probe-rs, and can be edited with reference to the [probe-rs option documentation](https://probe.rs/docs/tools/debugger/#appendix%3A-all-supported-configuration-options.)
+
+The first `RUST_LOG` entry will enable verbose debug logging output from probe-rs itself, (this could be changed to `warn` or `info`).
+
+The example configuration below is suitable for debugging a bare metal Rust executable running on an STM32F401CEU6 microcontroller (ARM Cortex-M4) with an "STLink" USB to SWD debug probe (autodetected by probe-rs):
+
+```json
+{
+  "$schema": "https://puremourning.github.io/vimspector/schema/vimspector.schema.json#",
+  "adapters": {
+    "probe-rs": {
+      "command": [
+        "probe-rs",
+        "dap-server",
+        "--port",
+        "${unusedLocalPort}"
+      ],
+      "name": "probe-rs",
+      "port": "${unusedLocalPort}",
+      "env": {
+        "RUST_LOG": "debug"
+      }
+    }
+  },
+  "configurations": {
+    "attach to probe-rs dap": {
+      "adapter": "probe-rs",
+      "filetypes": [ "rust" ],
+      "configuration": {
+        "request": "launch",
+        "cwd": "${workspaceRoot}",
+        "chip": "STM32F401CEUx",
+        "coreConfigs": [
+          {
+            "coreIndex": 0,
+            "svdFile": "/home/tim/prog/rust/stm32-rs/svd/stm32f401.svd.patched",
+            "programBinary": "./target/thumbv7em-none-eabihf/release/fugit-test1",
+            "rttEnabled": true
+          }
+        ],
+        "env": {
+          "DEFMT_LOG": "debug",
+          "RUST_LOG": "debug"
+        },
+        "runtimeExecutable": "probe-rs",
+        "runtimeArgs": ["dap-server"],
+        "flashingConfig": {
+          "flashingEnabled": true,
+          "haltAfterReset": false,
+          "formatOptions": {
+            "format": "elf"
+          }
+        },
+        "connectUnderReset": false,
+        "consoleLogLevel": "Debug"
+      }
+    }
+  }
+}
+```
+
+... alternatively you can change `"adapter": "probe-rs"` to `"adapter": "multi-session"` and run probe-rs manually on the command line: e.g. `$ probe-rs dap-server --port 4567`.
+
 
 # Help wanted
 
