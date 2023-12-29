@@ -13,31 +13,137 @@ How to use these files:
 
 <!--ts-->
    * [Introduction](#introduction)
-   * [Ruby](#ruby)
-      * [Gadget installer file](#ruby-gadget-installer-file)
-      * [Vimspector config](#ruby-vimspector-config)
+   * [Ruby (rdbg)](#ruby-rdbg)
+         * [Simple](#simple)
+         * [Advanced](#advanced)
+   * [Ruby (legacy)](#ruby-legacy)
+      * [Gadget installer file](#gadget-installer-file)
+      * [Vimspector config](#vimspector-config)
    * [Puppet](#puppet)
-      * [Gadget installer file](#puppet-gadget-installer-file)
-      * [Vimspector config](#puppet-vimspector-config)
+      * [Gadget installer file](#gadget-installer-file-1)
+      * [Vimspector config](#vimspector-config-1)
    * [Kotlin](#kotlin)
-      * [Gadget installer file](#kotlin-gadget-installer-file)
-      * [Vimspector config](#kotlin-vimspector-config)
-   * [Dart & Flutter](#dart--flutter)
-      * [Gadget installer file](#dart-flutter-gadget-installer-file)
-      * [Vimspector config](#dart-flutter-vimspector-config)
+      * [Gadget Installer](#gadget-installer)
+      * [Vimspector Config](#vimspector-config-2)
+   * [Dart &amp; Flutter](#dart--flutter)
+      * [Gadget Installer](#gadget-installer-1)
+      * [.vimspector.json (Place in your project root)](#vimspectorjson-place-in-your-project-root)
+      * [Hot-Reload](#hot-reload)
    * [Probe-rs Remote Hardware Assisted Debugging](#probe-rs-remote-hardware-assisted-debugging)
-      * [Vimspector config](#probe-rs-vimspector-config)
+      * [.vimspector.json (Place in your project root)](#vimspectorjson-place-in-your-project-root-1)
    * [Help wanted](#help-wanted)
    * [Using an arbitrary server](#using-an-arbitrary-server)
    * [Gadget Installer Files](#gadget-installer-files)
       * [Executable files](#executable-files)
       * [The 'all' and OS-specific blocks](#the-all-and-os-specific-blocks)
 
-<!-- Added by: ben, at: Sat  5 Sep 2020 13:49:14 BST -->
+<!-- Added by: ben, at: Fri 29 Dec 2023 14:32:30 GMT -->
 
 <!--te-->
 
-# Ruby
+# Ruby (rdbg)
+
+Debugger: https://github.com/ruby/debug
+
+Instalation: `gem install debug` (https://github.com/ruby/debug#installation)
+
+### Simple
+
+A very simple way is to run rdbg manually and attach vimspector to it:
+
+* `rdbg --open --port 54321 yourfile.rb`, or
+* `rdbg --open --port 54321 -c -- bundle exec yourthing`, or
+* `rdbg --open --port 54321 -c -- rails server`
+
+See https://github.com/ruby/debug#use-rdbg-with-commands-written-in-ruby
+
+* Use vimspector config:
+
+```jsonc
+{
+  "$schema": "https://puremourning.github.io/vimspector/schema/vimspector.schema.json",
+  "configurations": {
+    "run": {
+      "adapter": {
+        "port": 54321
+      },
+      "configuration": {
+        "request": "launch"
+      }
+    }
+  }
+}
+```
+
+### Advanced
+
+More advanced: get vimspector to run `rdbg` for you, using "remote" debugging,
+for example:
+
+```json
+{
+  "$schema": "https://puremourning.github.io/vimspector/schema/vimspector.schema.json",
+  "adapters": {
+    "rdbg-script": {
+      "variables": {
+        "port": "${unusedLocalPort}"
+      },
+      "launch": {
+        "remote": {
+          "runCommand": [
+            "rdbg",
+            "--open",
+            "--port", "${port}",
+            "--",
+            "%CMD%"
+          ]
+        }
+      },
+      "port": "${port}"
+    },
+    "rdbg-command": {
+      "variables": {
+        "port": "${unusedLocalPort}"
+      },
+      "launch": {
+        "remote": {
+          "runCommand": [
+            "rdbg",
+            "--open",
+            "--port", "${port}",
+            "-c",
+            "--",
+            "%CMD%"
+          ]
+        }
+      },
+      "port": "${port}",
+      "configuration": {
+        "request": "launch"
+      }
+    }
+  },
+  "configurations": {
+    "run current script": {
+      "adapter": "rdbg-script",
+      "remote-cmdLine": [
+        "${file}"
+      ],
+      "configuration": {}
+
+    },
+    "run rails": {
+      "adapter": "rdbg-command",
+      "remote-cmdLine": [
+        "rails",
+        "server"
+      ]
+    }
+  }
+}
+```
+
+# Ruby (legacy)
 
 <a name="ruby-gadget-installer-file"></a>
 ## Gadget installer file
