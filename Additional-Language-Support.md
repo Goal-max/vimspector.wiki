@@ -68,7 +68,7 @@ See https://github.com/ruby/debug#use-rdbg-with-commands-written-in-ruby
         "port": 54321
       },
       "configuration": {
-        "request": "launch"
+        "request": "attach"
       }
     }
   }
